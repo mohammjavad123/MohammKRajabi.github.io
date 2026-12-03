@@ -97,6 +97,11 @@ function applyTheme(isDark) {
     window.pJSDom = [];
   }
   initParticles(isDark);
+  // theme-aware third-party images (GitHub streak + contribution graph)
+  document.querySelectorAll('img[data-src-dark]').forEach((img) => {
+    const want = isDark ? img.dataset.srcDark : img.dataset.srcLight;
+    if (img.getAttribute('src') !== want) img.setAttribute('src', want);
+  });
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
 }
 
@@ -106,7 +111,7 @@ function setupReveal() {
     '.section-title, .glass-card:not(.proj-card), .skill-block, ' +
     '.tl-item, .contact-card, .hstat, .hero-greeting, .hero-inner h1, ' +
     '.hero-role, .hero-bio, .hero-cta, .hero-stats, .hero-now, .section-label, ' +
-    '.github-card, .github-streak, .contrib-wrap'
+    '.github-streak, .contrib-wrap'
   );
   targets.forEach((el, i) => {
     el.classList.add('reveal');
@@ -154,7 +159,8 @@ function setupActiveNav() {
         if (active) active.classList.add('active');
       }
     }),
-    { threshold: 0.4 }
+    // a thin band across the middle of the screen: works for sections taller than the viewport
+    { rootMargin: '-45% 0px -55% 0px', threshold: 0 }
   );
   sections.forEach((s) => obs.observe(s));
 }

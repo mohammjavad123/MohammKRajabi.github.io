@@ -816,12 +816,7 @@ a.exp-company:hover { background: var(--cyan-mid); }
 /* ═══════════════════════════════════════════════════
    GITHUB
 ═══════════════════════════════════════════════════ */
-.github-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
-}
-.github-card { padding: 22px; display: flex; align-items: center; justify-content: center; min-height: 140px; overflow: hidden; }
-.github-card img { width: 100%; height: auto; display: block; }
-.github-streak { grid-column: 1 / -1; padding: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.github-streak { margin-bottom: 16px; padding: 22px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .github-streak img { width: 100%; max-width: 620px; height: auto; }
 .contrib-wrap { padding: 26px 30px; }
 .contrib-title { font-family: var(--mono); font-size: 12px; color: var(--text-3); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
@@ -829,13 +824,15 @@ a.exp-company:hover { background: var(--cyan-mid); }
   width: 100%; height: auto; display: block; border-radius: 8px;
   filter: invert(1) hue-rotate(180deg) brightness(0.88) contrast(1.2) saturate(1.4);
 }
+.light-mode .contrib-graph { filter: none; }
 .contrib-note { font-size: 10px; color: var(--text-dim); margin-top: 12px; letter-spacing: 0.5px; }
 
 /* ═══════════════════════════════════════════════════
    CONTACT
 ═══════════════════════════════════════════════════ */
 #contact { text-align: center; }
-.contact-wrap { max-width: 700px; text-align: center; }
+.contact-wrap { max-width: 960px; text-align: center; }
+.contact-sub { max-width: 620px; margin-left: auto !important; margin-right: auto !important; }
 .contact-sub { color: var(--text-3); font-size: 15px; margin-bottom: 52px; margin-top: -24px; line-height: 1.8; }
 .contact-cards { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .contact-card {
@@ -893,7 +890,7 @@ a.exp-company:hover { background: var(--cyan-mid); }
   .section-inner { padding: 0 22px; }
   .hero-inner { padding: 0 22px; }
   .profile-ring { width: 130px; height: 130px; }
-  .scroll-hint  { left: 22px; }
+  .scroll-hint  { display: none; }
   #footer       { padding: 20px 22px; flex-direction: column; gap: 6px; text-align: center; }
   .about-grid   { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
@@ -923,7 +920,5 @@ a.exp-company:hover { background: var(--cyan-mid); }
   .hero-stats     { gap: 12px; }
   .exp-card-sm    { padding: 22px; }
   .proj-img, .prod-banner { height: 170px; }
-  .github-grid    { grid-template-columns: 1fr; }
-  .github-streak  { grid-column: 1; }
   .phone-shell    { width: 160px; }
 }
