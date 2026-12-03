@@ -56,7 +56,7 @@ function initParticles(isDark) {
 }
 
 // -- Typed role --
-const roles = ['AI Engineer', 'RAG Architect', 'LLM Engineer', 'Agent Builder'];
+const roles = ['Senior AI Engineer', 'AI Engineer', 'RAG Architect', 'LLM Engineer', 'Agent Builder'];
 let roleIdx = 0, charIdx = 0, deleting = false;
 const typedEl = document.getElementById('typed-role');
 
@@ -133,7 +133,8 @@ function setupReveal() {
         obs.unobserve(e.target);
       }
     }),
-    { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+    // threshold 0: very tall cards (e.g. #krans on phones) can never reach a % threshold
+    { threshold: 0, rootMargin: '0px 0px -20px 0px' }
   );
 
   targets.forEach((el) => obs.observe(el));
@@ -233,6 +234,48 @@ function setupMagneticCards() {
   });
 }
 
+// -- Screenshot lightbox (links still open the image without JS) --
+function setupLightbox() {
+  const shots = document.querySelectorAll('[data-lightbox]');
+  if (!shots.length) return;
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Screenshot viewer');
+  box.innerHTML =
+    '<button class="lightbox-close" aria-label="Close"><i class="fas fa-times"></i></button>' +
+    '<img alt=""><p class="lightbox-cap mono"></p>';
+  document.body.appendChild(box);
+  const img = box.querySelector('img');
+  const cap = box.querySelector('.lightbox-cap');
+  const closeBtn = box.querySelector('.lightbox-close');
+  let opener = null;
+
+  const close = () => {
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+  };
+  shots.forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    opener = a;
+    const thumb = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    cap.textContent = a.dataset.caption || '';
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }));
+  box.addEventListener('click', (e) => {
+    if (e.target === box || e.target.closest('.lightbox-close')) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && box.classList.contains('open')) close();
+  });
+}
+
 // -- Inject keyframes --
 document.head.insertAdjacentHTML('beforeend', `<style>
   @keyframes rotateIcon {
@@ -260,6 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupActiveNav();
   setupGoTop();
   setupMagneticCards();
+  setupLightbox();
 
   // Forward all window mousemove to particles canvas so hover works through page content
   window.addEventListener('mousemove', (e) => {
