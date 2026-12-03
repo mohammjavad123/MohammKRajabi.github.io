@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-  <link rel="stylesheet" href="assets/css/custom.css?v=7" />
+  <link rel="stylesheet" href="assets/css/custom.css?v=9" />
 </head>
 <body class="dark-mode">
 
@@ -37,6 +37,11 @@
     <div class="hero-inner">
       <div class="hero-left">
         <p class="hero-greeting"><span class="mono cyan">~/rotterdam $</span> <span class="mono">whoami</span></p>
+        <a href="#krans" class="hero-now">
+          <span class="hero-now-dot"></span>
+          <span>Now · Senior AI Engineer at <b>Krans</b></span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
         <div class="hero-name-row">
           <h1>Mohammad<br/><em class="serif-name">Rajabi</em></h1>
           <div class="profile-ring">
@@ -48,7 +53,7 @@
         </div>
         <p class="hero-bio">
           Building production AI systems — RAG pipelines, LLM agents, and vector retrieval at scale.
-          3 years of experience across AI and software engineering. Currently Senior AI Engineer at
+          2+ years of experience across AI and software engineering. Currently Senior AI Engineer at
           <span class="cyan font-semibold">Builders</span>, building
           <a href="https://krans.ai/" target="_blank" rel="noopener" class="cyan font-semibold">Krans</a>.
           Based in
@@ -65,7 +70,7 @@
         </div>
         <div class="hero-stats">
           <div class="hstat">
-            <span class="hstat-n">2<span class="hstat-unit">yrs</span></span>
+            <span class="hstat-n">2+<span class="hstat-unit">yrs</span></span>
             <span class="hstat-l">AI engineering</span>
           </div>
           <div class="hstat-sep"></div>
@@ -94,7 +99,7 @@
       <div class="about-grid">
         <div class="about-text glass-card">
           <p>
-            I'm an AI Engineer with 2 years of experience building production-grade LLM systems.
+            I'm an AI Engineer with 2+ years of experience building production-grade LLM systems.
             I specialize in retrieval-augmented generation, agentic AI frameworks, and the full
             stack of infrastructure that makes AI work in production — from vector stores and
             streaming APIs to policy enforcement and analytics.
@@ -401,23 +406,20 @@
         <div class="krans-head">
           <div class="krans-head-text">
             <div class="krans-badges">
-              <span class="proj-live-badge">Production · Live</span>
-              <span class="proj-feature-label">Flagship · GTM Intelligence · MCP</span>
+              <span class="proj-live-badge">Live with customers</span>
+              <span class="proj-feature-label">Flagship · A Builders venture</span>
             </div>
-            <h3>Krans — the intelligence layer for go-to-market</h3>
+            <h3>Krans <span class="krans-dash">—</span> <span class="krans-sub">the company brain for teams that run on customer conversations</span></h3>
             <p class="krans-lede">
-              Krans reads every customer conversation (meetings, email, chat, documents)
-              and turns it into a graph of graded, source-linked claims. It shows which deals
-              are really turning into revenue, flags what nobody has asked yet, and gives
-              Claude, ChatGPT or Cursor the same context over MCP.
+              One knowledge graph per company, built from meetings, email, messages and documents.
+              Every claim is linked to the exact sentence it came from, graded from implied interest
+              to real commitment, and tracked as it changes. I'm a core engineer on Krans and own
+              large parts of its AI stack.
             </p>
           </div>
           <div class="krans-links">
             <a href="https://krans.ai/" class="proj-link-btn primary" target="_blank" rel="noopener">
               <i class="fas fa-external-link-alt"></i> krans.ai
-            </a>
-            <a href="https://krans.ai/product" class="proj-link-btn" target="_blank" rel="noopener">
-              <i class="fas fa-layer-group"></i> Product
             </a>
             <a href="https://developers.krans.ai/docs/mcp" class="proj-link-btn" target="_blank" rel="noopener">
               <i class="fas fa-plug"></i> MCP docs
@@ -436,123 +438,46 @@
         </a>
 
         <div class="krans-stats">
+          <div class="kstat"><span class="kstat-n">10+</span><span class="kstat-l">ventures running on it</span></div>
+          <div class="kstat"><span class="kstat-n">Aug ’26</span><span class="kstat-l">first external customers</span></div>
           <div class="kstat"><span class="kstat-n">83</span><span class="kstat-l">MCP tools</span></div>
-          <div class="kstat"><span class="kstat-n">15</span><span class="kstat-l">source integrations</span></div>
-          <div class="kstat"><span class="kstat-n">E0–E5</span><span class="kstat-l">evidence scale</span></div>
-          <div class="kstat"><span class="kstat-n">EU</span><span class="kstat-l">Frankfurt-hosted</span></div>
+          <div class="kstat"><span class="kstat-n">E0–E5</span><span class="kstat-l">evidence grades</span></div>
         </div>
 
-        <ol class="krans-flow">
-          <li><span class="kf-n mono">01</span><h4>Ingest</h4><p>Meetings, email, chat, docs, calendar and CRM, kept word for word.</p></li>
-          <li><span class="kf-n mono">02</span><h4>Extract</h4><p>Every statement becomes a claim: what was said, who said it, and where.</p></li>
-          <li><span class="kf-n mono">03</span><h4>Grade</h4><p>Each claim is scored E0 Implied → E5 Committed, the same way in every company.</p></li>
-          <li><span class="kf-n mono">04</span><h4>Signal</h4><p>Repeated points across customers are promoted Candidate → Emerging → Validated.</p></li>
-          <li><span class="kf-n mono">05</span><h4>Write</h4><p>A nightly write-up per company, with a source on every line.</p></li>
-          <li><span class="kf-n mono">06</span><h4>Serve</h4><p>Your own AI reads the graph over MCP, scoped to what each person may see.</p></li>
-        </ol>
-
-        <div class="krans-gallery">
-          <a href="images/krans/krans-evidence.webp" class="krans-shot wide" data-lightbox
-             data-caption="Evidence scale: every sentence is a claim until it is weighed, from E0 Implied to E5 Committed.">
-            <img src="images/krans/krans-evidence.webp" width="2880" height="2120" loading="lazy"
-                 alt="Krans evidence grading scale from E0 Implied to E5 Committed">
-            <span class="krans-cap"><b>Evidence grading</b> Every sentence is a claim until it is weighed: E0 Implied → E5 Committed.</span>
-          </a>
-          <a href="images/krans/krans-signals.webp" class="krans-shot" data-lightbox
-             data-caption="Ingestion: meetings, email, chat and documents become graded, source-linked signals.">
-            <img src="images/krans/krans-signals.webp" width="2880" height="1580" loading="lazy"
-                 alt="Krans turning scattered data sources into structured signals">
-            <span class="krans-cap"><b>Data → signals</b> 15 sources become graded, source-linked signals.</span>
-          </a>
-          <a href="images/krans/krans-context.webp" class="krans-shot" data-lightbox
-             data-caption="Same model, different context: Claude with pasted notes vs. Claude connected to Krans.">
-            <img src="images/krans/krans-context.webp" width="2880" height="1600" loading="lazy"
-                 alt="Claude answering with and without Krans context">
-            <span class="krans-cap"><b>Same AI, your context</b> Claude on its own vs. Claude connected to Krans.</span>
-          </a>
-          <a href="images/krans/krans-writing.webp" class="krans-shot" data-lightbox
-             data-caption="Nightly company write-up, drafted next steps, and MCP answers with sources.">
-            <img src="images/krans/krans-writing.webp" width="2880" height="2220" loading="lazy"
-                 alt="Krans nightly company write-up and drafted follow-up email">
-            <span class="krans-cap"><b>Company in writing</b> A nightly write-up and drafted next steps, every line sourced.</span>
-          </a>
-          <a href="images/krans/krans-trust.webp" class="krans-shot" data-lightbox
-             data-caption="Data boundaries: EU hosting, never trained on, per-person access, read-only AI.">
-            <img src="images/krans/krans-trust.webp" width="2880" height="2278" loading="lazy"
-                 alt="Krans data security: EU hosting, no training, scoped access">
-            <span class="krans-cap"><b>Data boundaries</b> EU-hosted, never trained on, scoped per person.</span>
-          </a>
-        </div>
-
-        <div class="krans-detail">
-          <div class="kd-item">
-            <h4><i class="fas fa-quote-right"></i> Source-linked claim extraction</h4>
-            <p>
-              Conversations, emails, messages and documents are broken into claims: one statement,
-              plus who made it and where. The verbatim passage is kept and every claim links back to it.
-              Speaker identification matches each voice on a call to a contact through a
-              confirm / suggest / merge review queue.
-            </p>
+        <div class="krans-cols">
+          <div class="krans-col">
+            <h4 class="kc-title mono"><i class="fas fa-cogs"></i> How Krans works</h4>
+            <ol class="kc-steps">
+              <li><b>Ingest.</b> Calls, email, chat and documents from Meet, Teams, Zoom, Gmail, Outlook, Slack, WhatsApp, Notion, Drive and HubSpot, transcribed with AssemblyAI and kept word for word.</li>
+              <li><b>Extract.</b> Each statement becomes a claim: what was said, who said it, and where, linked to the exact sentence.</li>
+              <li><b>Grade.</b> Fixed rules score every claim from E0 Implied to E5 Committed, and keep the team's own beliefs apart from customer evidence.</li>
+              <li><b>Connect.</b> Claims join one graph of people, customers, deals, needs and decisions. They are versioned: newer facts replace older ones without erasing them.</li>
+              <li><b>Act.</b> Agents follow each deal, flag conflicts, missing data and stalled momentum, and draft the next step.</li>
+              <li><b>Serve.</b> Claude, ChatGPT and Cursor read the graph over MCP: read-only, sourced and scoped per person. Hosted in the EU and never used for training.</li>
+            </ol>
           </div>
-          <div class="kd-item">
-            <h4><i class="fas fa-balance-scale"></i> E0–E5 evidence grading</h4>
-            <p>
-              Each claim is scored on six levels: Implied, Vague, Specific, Impact, Behaviour, Committed.
-              The same sentence gets the same grade in every company. The team's own beliefs are stored
-              apart from customer evidence, so “basically signed” never counts as proof.
-            </p>
-          </div>
-          <div class="kd-item">
-            <h4><i class="fas fa-wave-square"></i> Cross-company signal detection</h4>
-            <p>
-              When different customers raise the same point, it becomes a signal weighted by how many
-              companies raised it, and is promoted Candidate → Emerging → Validated. Contradictions are
-              counted, not hidden. Claims are versioned: newer ones replace older ones without erasing
-              them, and claims nobody repeats lose weight.
-            </p>
-          </div>
-          <div class="kd-item">
-            <h4><i class="fas fa-file-alt"></i> Nightly company write-up</h4>
-            <p>
-              Each account thread is rewritten from the graph as claims change: where it stands,
-              who decides, what blocks it, and what is missing. Every line is cited and can be viewed
-              as of any past date. Recommended next steps come with drafted messages built from the sources.
-            </p>
-          </div>
-          <div class="kd-item">
-            <h4><i class="fas fa-plug"></i> MCP server for any AI client</h4>
-            <p>
-              83 tools (32 read-only, 9 destructive) over Streamable HTTP, with the same permissions
-              and response shapes as the REST API. OAuth 2.1 with PKCE (S256 only) and dynamic client
-              registration. Access starts read-only per person, and tools outside a user's scopes
-              are never listed. Works with Claude, ChatGPT, Cursor and VS Code.
-            </p>
-          </div>
-          <div class="kd-item">
-            <h4><i class="fas fa-shield-alt"></i> Multi-tenant &amp; EU-hosted</h4>
-            <p>
-              Hosted and processed in Frankfurt, encrypted in transit and at rest. Customer
-              conversations never train a model. Role-based access is set per person and per company,
-              with no cross-company reads, so each person's AI sees exactly what that person can.
-            </p>
+          <div class="krans-col">
+            <h4 class="kc-title mono"><i class="fas fa-code"></i> What I built</h4>
+            <ul class="kc-built">
+              <li><b>Company knowledge graph</b> (the core product). Graphiti on a production claims engine (Postgres + pgvector). Facts are extracted once by AI and graded by fixed rules, so answers are traceable and repeatable.</li>
+              <li><b>Agentic RAG.</b> Answers from a company's own data with a citation for every fact. Tool calling over graph, vector and structured retrieval, plus memory, OCR and SSE streaming.</li>
+              <li><b>Thread agent &amp; deal memory.</b> Every email, call and message about a deal goes into one thread, with a running memory of stage, commitments and blockers.</li>
+              <li><b>Decision agent.</b> Finds conflicting claims and momentum shifts, then asks the right person to confirm. Human-in-the-loop, with an audit trail.</li>
+              <li><b>Multi-tenancy &amp; MCP.</b> Retrieval scoped per person and per company, with no cross-tenant reads. Built the MCP server, API and CLI.</li>
+              <li><b>Evals &amp; model routing.</b> Golden sets, LLM-as-judge, multi-run consensus and Langfuse tracing. Routes each task to Claude or Gemini by cost, latency and quality.</li>
+            </ul>
           </div>
         </div>
 
         <div class="krans-foot">
-          <div class="krans-sources">
-            <span class="ks-label mono">Reads from</span>
-            <span>Google Meet</span><span>Teams</span><span>Zoom</span><span>Granola</span>
-            <span>Read AI</span><span>Circleback</span><span>Slack</span><span>WhatsApp</span>
-            <span>Gmail</span><span>Outlook</span><span>Notion</span><span>Google Drive</span>
-            <span>Google Calendar</span><span>HubSpot</span><span>GitHub</span>
-          </div>
+          <span class="ks-label mono">Built with</span>
           <div class="tags">
-            <span class="tag">Graphiti</span><span class="tag">Postgres + pgvector</span>
             <span class="tag">TypeScript</span><span class="tag">Python</span>
-            <span class="tag">Next.js</span><span class="tag">Supabase</span>
+            <span class="tag">Graphiti</span><span class="tag">Postgres + pgvector</span>
+            <span class="tag">Supabase</span><span class="tag">Next.js</span>
             <span class="tag">Claude</span><span class="tag">Gemini</span>
             <span class="tag">AssemblyAI</span><span class="tag">Langfuse</span>
-            <span class="tag">MCP Server</span><span class="tag">OAuth 2.1 + PKCE</span>
+            <span class="tag">MCP</span>
           </div>
         </div>
 
@@ -874,6 +799,6 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-  <script src="assets/js/custom.js?v=3"></script>
+  <script src="assets/js/custom.js?v=4"></script>
 </body>
 </html>

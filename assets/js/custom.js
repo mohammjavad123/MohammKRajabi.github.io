@@ -105,7 +105,7 @@ function setupReveal() {
   const targets = document.querySelectorAll(
     '.section-title, .glass-card:not(.proj-card), .skill-block, ' +
     '.tl-item, .contact-card, .hstat, .hero-greeting, .hero-inner h1, ' +
-    '.hero-role, .hero-bio, .hero-cta, .hero-stats, .section-label, ' +
+    '.hero-role, .hero-bio, .hero-cta, .hero-stats, .hero-now, .section-label, ' +
     '.github-card, .github-streak, .contrib-wrap'
   );
   targets.forEach((el, i) => {
