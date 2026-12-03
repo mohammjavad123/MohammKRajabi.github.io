@@ -397,6 +397,12 @@ section { position: relative; z-index: 1; padding: 110px 0 80px; }
 a.exp-company:hover { background: var(--cyan-mid); }
 .exp-date { font-family: var(--mono); font-size: 12px; color: var(--text-dim); white-space: nowrap; padding-top: 4px; }
 
+.exp-intro {
+  padding: 18px 28px; font-size: 13.5px; font-style: italic;
+  color: var(--text-2); line-height: 1.75;
+  border-bottom: 1px solid var(--card-border);
+}
+
 /* Sub-projects 2-col grid */
 .exp-projects {
   display: grid; grid-template-columns: 1fr 1fr;

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
-  <link rel="stylesheet" href="assets/css/custom.css?v=6" />
+  <link rel="stylesheet" href="assets/css/custom.css?v=7" />
 </head>
 <body class="dark-mode">
 
@@ -173,13 +173,16 @@
             <span class="tag">Prompt Engineering</span><span class="tag">Tool Calling</span>
             <span class="tag">SSE Streaming</span><span class="tag">MCP Protocol</span>
             <span class="tag">LoRA Fine-tuning</span><span class="tag">BERTopic</span>
+            <span class="tag">Knowledge Graphs</span><span class="tag">Graphiti</span>
+            <span class="tag">LLM Evaluation</span><span class="tag">LLM-as-Judge</span>
+            <span class="tag">Voice Agents</span>
           </div>
         </div>
         <div class="skill-block glass-card">
           <h3><i class="fas fa-database cyan"></i> Vector &amp; Retrieval</h3>
           <div class="tags">
-            <span class="tag">Milvus</span><span class="tag">ChromaDB</span>
-            <span class="tag">Qdrant</span><span class="tag">Weaviate</span>
+            <span class="tag">pgvector</span><span class="tag">Milvus</span>
+            <span class="tag">ChromaDB</span><span class="tag">Qdrant</span><span class="tag">Weaviate</span>
             <span class="tag">Cross-Encoder Reranking</span>
             <span class="tag">Semantic Search</span><span class="tag">Embeddings</span>
           </div>
@@ -189,8 +192,10 @@
           <div class="tags">
             <span class="tag">Python</span><span class="tag">FastAPI</span>
             <span class="tag">Django</span><span class="tag">PostgreSQL</span>
-            <span class="tag">Docker</span><span class="tag">AWS S3</span>
-            <span class="tag">Prisma</span><span class="tag">REST APIs</span>
+            <span class="tag">Docker</span><span class="tag">AWS (ECS, Batch, S3)</span>
+            <span class="tag">Supabase</span><span class="tag">Prisma</span>
+            <span class="tag">Zod</span><span class="tag">Vercel</span>
+            <span class="tag">REST APIs</span>
           </div>
         </div>
         <div class="skill-block glass-card">
@@ -211,11 +216,13 @@
           </div>
         </div>
         <div class="skill-block glass-card">
-          <h3><i class="fas fa-magic cyan"></i> LLM Providers</h3>
+          <h3><i class="fas fa-magic cyan"></i> LLM Providers &amp; Tools</h3>
           <div class="tags">
-            <span class="tag">Gemini</span><span class="tag">OpenAI</span>
-            <span class="tag">Claude</span><span class="tag">Vertex AI</span>
-            <span class="tag">Langfuse</span>
+            <span class="tag">Claude</span><span class="tag">Gemini</span>
+            <span class="tag">Vertex AI</span><span class="tag">OpenAI</span>
+            <span class="tag">AssemblyAI</span><span class="tag">LiveKit</span>
+            <span class="tag">Langfuse</span><span class="tag">Claude Code</span>
+            <span class="tag">Cursor</span>
           </div>
         </div>
       </div>
@@ -243,30 +250,46 @@
             <span class="exp-date mono">Jun 2026 — Present</span>
           </div>
 
+          <p class="exp-intro">
+            Core engineer on Krans, the company brain for teams that run on customer conversations.
+            I own large parts of the AI stack. Live with external customers since Aug 2026 and used
+            across 10+ ventures.
+          </p>
+
           <div class="exp-projects">
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-project-diagram"></i> Evidence Graph</div>
-              <p>Claim extraction across meetings, email, chat and documents from 15 sources. Every claim keeps the verbatim passage, the speaker and the source. Claims are graded E0–E5, with the team's own beliefs kept apart from customer evidence.</p>
+              <div class="exp-project-label"><i class="fas fa-project-diagram"></i> Company Knowledge Graph</div>
+              <p>Built the knowledge graph at the core of Krans, using Graphiti on top of a production claims engine (PostgreSQL, pgvector). It turns thousands of calls, emails and documents into one map of people, customers, deals, needs and decisions, with each fact linked to the exact sentence it came from. Facts are extracted once by AI and graded by fixed rules, so answers are traceable and repeatable.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-wave-square"></i> Signal Detection</div>
-              <p>Points raised by different customers merge into signals weighted by how many companies raised them, promoted Candidate → Emerging → Validated. Claims are versioned, contradictions are counted, and claims nobody repeats lose weight.</p>
+              <div class="exp-project-label"><i class="fas fa-network-wired"></i> Agentic RAG</div>
+              <p>The agent that answers questions from a company's own data, with a citation for every fact. Tool calling over the graph, vector and structured retrieval, conversation memory, OCR document ingestion and SSE streaming.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-plug"></i> MCP Server</div>
-              <p>83 tools over Streamable HTTP for Claude, ChatGPT and Cursor. OAuth 2.1 with PKCE and dynamic client registration; access is read-only by default and scoped per person, so each user's AI sees exactly what they can.</p>
+              <div class="exp-project-label"><i class="fas fa-stream"></i> Thread Agent &amp; Deal Memory</div>
+              <p>Pulls every email, call and message about the same deal into one thread, across channels and people. Keeps a running deal memory (stage, commitments, blockers, open questions, what changed) with event-driven incremental updates and deterministic checks on every output.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-file-alt"></i> Company Write-ups</div>
-              <p>A nightly write-up for each company, rebuilt from the graph: where the deal stands, who decides, what blocks it, what is missing. Every line is cited and can be viewed as of any past date, with drafted next steps.</p>
+              <div class="exp-project-label"><i class="fas fa-gavel"></i> Decision Agent</div>
+              <p>Scheduled agents scan the graph for conflicting claims, missing data and shifts in deal momentum (speeding up, stalling, going quiet), then ask the right person to confirm or fill the gap. Their answer becomes the source of truth, via human-in-the-loop decision cards with an audit trail.</p>
+            </div>
+            <div class="exp-project">
+              <div class="exp-project-label"><i class="fas fa-plug"></i> Multi-tenant Isolation &amp; MCP</div>
+              <p>Permission-scoped retrieval per person and per company, with no cross-tenant reads. Built the MCP server, API and CLI that let Claude, ChatGPT and Cursor read the graph: read-only, sourced and scoped. Ingestion from 10 sources (Meet, Teams, Zoom, Gmail, Outlook, Slack, WhatsApp, Notion, Drive, HubSpot) with AssemblyAI transcription.</p>
+            </div>
+            <div class="exp-project">
+              <div class="exp-project-label"><i class="fas fa-vial"></i> Evaluation &amp; Model Choice</div>
+              <p>Eval layer that shows when extraction, grading and agent answers actually improve, used to trade off latency, cost and quality in production. Golden-set evals, LLM-as-judge, multi-run consensus to catch non-determinism, Langfuse tracing, and model routing across Claude and Gemini by task.</p>
             </div>
           </div>
 
           <div class="exp-footer">
             <div class="tags">
-              <span class="tag">MCP</span><span class="tag">OAuth 2.1</span>
-              <span class="tag">Evidence Graph</span><span class="tag">Claim Extraction</span>
-              <span class="tag">Signal Detection</span><span class="tag">Multi-tenant RBAC</span>
+              <span class="tag">TypeScript</span><span class="tag">Python</span>
+              <span class="tag">Graphiti</span><span class="tag">Postgres + pgvector</span>
+              <span class="tag">Supabase</span><span class="tag">Next.js</span>
+              <span class="tag">Claude</span><span class="tag">Gemini</span>
+              <span class="tag">AssemblyAI</span><span class="tag">Langfuse</span>
             </div>
             <div class="app-links">
               <a href="https://krans.ai/" class="app-badge" target="_blank" rel="noopener">
@@ -291,31 +314,44 @@
             <span class="exp-date mono">Jul 2025 — Jun 2026</span>
           </div>
 
+          <p class="exp-intro">
+            First AI engineer. Built the AI behind the app, which answers pet health questions for
+            owners and vets. Live with 1,000+ users in the UK, US and India.
+          </p>
+
           <div class="exp-projects">
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-network-wired"></i> Agentic RAG Platform</div>
-              <p>LangGraph ReAct agent with 7 pluggable tools — KB retrieval, Milvus semantic history, OCR, PDF generation, image generator, and web search. Hybrid PostgreSQL + Milvus memory. MCP servers, 3-checkpoint policy enforcer, quick/balanced/deep thinking modes.</p>
+              <div class="exp-project-label"><i class="fas fa-network-wired"></i> ReAct Agent</div>
+              <p>LangGraph ReAct agent behind the AI vet assistant. It plans each answer and picks its tools, so it can handle multi-step requests like reading a vaccination card and then answering questions about it. KB retrieval, semantic history, web search, multimodal OCR, speech-to-text, image and PDF generation via MCP servers; Gemini on Vertex AI.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-robot"></i> Production RAG Chatbot</div>
-              <p>End-to-end RAG pipeline with ChromaDB, cross-encoder reranking, per-vet episodic memory, multimodal OCR ingestion for PDFs and images, and real-time SSE streaming. Serving live users daily across pet-owner and vet flows.</p>
+              <div class="exp-project-label"><i class="fas fa-robot"></i> Advanced RAG &amp; Hybrid Memory</div>
+              <p>Retrieval over a veterinary knowledge base, first shipped as the production RAG chatbot. Query decomposition, step-back prompting, cross-encoder re-ranking, multilingual answers. Memory carries each pet's history across chats: PostgreSQL session cache plus Milvus long-term semantic history.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-chart-line"></i> AI Analytics Dashboard</div>
-              <p>NLP pipeline with two-layer NER (veterinary dictionary + biomedical token classifier) and BERTopic topic modeling. Real-time entity trends, co-occurrence analysis, and country-level insights via React + FastAPI.</p>
+              <div class="exp-project-label"><i class="fas fa-microphone"></i> Voice Agent</div>
+              <p>Real-time voice assistant, so owners and vets can talk to the AI vet using the same agent, tools and pet memory as the chat. LiveKit with streaming speech-to-text and text-to-speech.</p>
             </div>
             <div class="exp-project">
-              <div class="exp-project-label"><i class="fas fa-flask"></i> RAG Vector DB Benchmark</div>
-              <p>Head-to-head benchmark of Milvus, Qdrant, and Weaviate across chunking strategies, measuring latency, throughput, and retrieval quality to inform production vector store selection.</p>
+              <div class="exp-project-label"><i class="fas fa-vial"></i> Evaluation &amp; LLM-as-Judge</div>
+              <p>Langfuse golden set of 150+ questions run on every release, with end-to-end tracing of agent steps and tool calls. A daily system audits every production conversation: deterministic safety checks, then a Gemini judge, with risky answers sent to vets and Slack alerts for critical cases.</p>
+            </div>
+            <div class="exp-project">
+              <div class="exp-project-label"><i class="fas fa-chart-line"></i> NLP Analytics Platform</div>
+              <p>Nightly NLP pipeline and dashboard showing what users ask about and how the product is used. Two-layer NER (dictionary + biomedical transformer), BERTopic with Gemini labels, AI-written reports and retention cohorts. FastAPI, React, AWS Batch.</p>
+            </div>
+            <div class="exp-project">
+              <div class="exp-project-label"><i class="fas fa-flask"></i> Vector DB &amp; Chunking Study</div>
+              <p>Benchmarked Milvus, Qdrant and Weaviate across fixed-size, recursive and semantic chunking, measuring latency, throughput and retrieval quality. Chose Milvus for the best retrieval. Deployed on AWS ECS Fargate with CI/CD.</p>
             </div>
           </div>
 
           <div class="exp-footer">
             <div class="tags">
-              <span class="tag">LangGraph</span><span class="tag">RAG</span>
-              <span class="tag">Milvus</span><span class="tag">FastAPI</span>
-              <span class="tag">ChromaDB</span><span class="tag">BERTopic</span>
-              <span class="tag">Docker</span><span class="tag">PostgreSQL</span>
+              <span class="tag">LangGraph</span><span class="tag">Gemini · Vertex AI</span>
+              <span class="tag">Milvus</span><span class="tag">LiveKit</span>
+              <span class="tag">Langfuse</span><span class="tag">FastAPI</span>
+              <span class="tag">PostgreSQL</span><span class="tag">AWS ECS</span>
             </div>
             <div class="app-links">
               <a href="https://apps.apple.com/it/app/pet-24-7/id6749587810?l=en-GB" class="app-badge" target="_blank" rel="noopener">
@@ -338,8 +374,8 @@
             <span class="exp-date mono">Nov 2023 — Nov 2024</span>
           </div>
           <p>
-            Built and launched a full-stack digital menu platform using Next.js (TypeScript), Django REST API,
-            and GraphQL with CI/CD pipelines for automated testing and deployment.
+            Built a digital menu platform used by 800+ restaurants: Next.js and TypeScript front end,
+            Django REST and GraphQL API. Owned the API and database design, Docker deployment and CI/CD.
           </p>
           <div class="tags">
             <span class="tag">Next.js</span><span class="tag">Django</span>
@@ -511,10 +547,12 @@
             <span>Google Calendar</span><span>HubSpot</span><span>GitHub</span>
           </div>
           <div class="tags">
+            <span class="tag">Graphiti</span><span class="tag">Postgres + pgvector</span>
+            <span class="tag">TypeScript</span><span class="tag">Python</span>
+            <span class="tag">Next.js</span><span class="tag">Supabase</span>
+            <span class="tag">Claude</span><span class="tag">Gemini</span>
+            <span class="tag">AssemblyAI</span><span class="tag">Langfuse</span>
             <span class="tag">MCP Server</span><span class="tag">OAuth 2.1 + PKCE</span>
-            <span class="tag">Claim Extraction</span><span class="tag">Evidence Graph</span>
-            <span class="tag">Signal Detection</span><span class="tag">Speaker ID</span>
-            <span class="tag">Multi-tenant RBAC</span><span class="tag">EU-hosted</span>
           </div>
         </div>
 
